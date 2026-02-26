@@ -1,4 +1,8 @@
+import { Button } from "@/components/ui/button";
+import { DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, Dialog } from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Image from "next/image";
+
 
 export default function Home() {
   return (
@@ -12,6 +16,35 @@ export default function Home() {
           height={20}
           priority
         />
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline">Открыть Sheet</Button>
+          </SheetTrigger>
+
+          <SheetContent side="right" className="w-[360px] sm:w-[420px]">
+            <SheetHeader>
+              <SheetTitle>фу</SheetTitle>
+              <SheetDescription>
+                бля.
+              </SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button>Dialog</Button>
+          </DialogTrigger>
+
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>апмыву</DialogTitle>
+              <DialogDescription>
+                ыав
+              </DialogDescription>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
+
         <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
           <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             To get started, edit the page.tsx file.
@@ -59,6 +92,7 @@ export default function Home() {
             Documentation
           </a>
         </div>
+
       </main>
     </div>
   );
